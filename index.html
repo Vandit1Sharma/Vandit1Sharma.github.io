@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vandit Sharma - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #f5f5f0;
+            background: #000000;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: #000000;
+        }
+
+        header {
+            background: #0a0a0a;
+            color: #f5f5f0;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 2px solid #f5f5f0;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 15px;
+            color: #f5f5f0;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #e0e0d8;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            background: #0a0a0a;
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(245, 245, 240, 0.1);
+            border-bottom: 1px solid rgba(245, 245, 240, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 10px;
+        }
+
+        nav ul li a {
+            color: #f5f5f0;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: block;
+            border: 1px solid #f5f5f0;
+            transition: all 0.3s ease;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            background: #f5f5f0;
+            color: #000000;
+        }
+
+        section {
+            padding: 60px 20px;
+            animation: fadeIn 1s ease;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background: #0a0a0a;
+        }
+
+        h2 {
+            color: #f5f5f0;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 40px;
+            border-bottom: 2px solid #f5f5f0;
+            padding-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .card {
+            background: #0a0a0a;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #f5f5f0;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(245, 245, 240, 0.2);
+            background: #1a1a1a;
+        }
+
+        .card h3 {
+            color: #f5f5f0;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .card .meta {
+            color: #c0c0b8;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .card p {
+            color: #e0e0d8;
+            line-height: 1.8;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            margin-bottom: 10px;
+        }
+
+        .card ul {
+            color: #e0e0d8;
+            line-height: 1.8;
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+        }
+
+        .intro-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-pic {
+            width: clamp(150px, 30vw, 200px);
+            height: clamp(150px, 30vw, 200px);
+            border-radius: 50%;
+            background: #f5f5f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(3rem, 8vw, 4.5rem);
+            color: #000000;
+            flex-shrink: 0;
+            border: 3px solid #f5f5f0;
+            font-weight: 700;
+        }
+
+        .intro-text {
+            flex: 1;
+            min-width: 280px;
+            max-width: 700px;
+        }
+
+        .intro-text p {
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            line-height: 1.8;
+            color: #e0e0d8;
+            margin-bottom: 15px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: transparent;
+            color: #f5f5f0;
+            padding: 10px 18px;
+            border: 1px solid #f5f5f0;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: #f5f5f0;
+            color: #000000;
+        }
+
+        .footer-line {
+            border: none;
+            border-top: 2px solid #f5f5f0;
+            margin: 60px 20px 40px 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 0 20px 60px 20px;
+            color: #f5f5f0;
+        }
+
+        footer p {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 20px;
+            }
+
+            section {
+                padding: 40px 15px;
+            }
+
+            nav ul {
+                gap: 8px;
+            }
+
+            nav ul li a {
+                padding: 8px 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .intro-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .intro-text {
+                min-width: 100%;
+            }
+
+            .skills {
+                justify-content: center;
+            }
+
+            h2 {
+                margin-bottom: 30px;
+            }
+
+            .footer-line {
+                margin: 40px 15px 30px 15px;
+            }
+
+            footer {
+                padding: 0 15px 40px 15px;
+            }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 480px) {
+            header {
+                padding: 40px 15px;
+            }
+
+            section {
+                padding: 30px 10px;
+            }
+
+            nav {
+                padding: 10px 5px;
+            }
+
+            nav ul li a {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+
+            .card {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+
+            .card ul {
+                margin-left: 15px;
+            }
+
+            .skills {
+                gap: 8px;
+            }
+
+            .skill-tag {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Large screens */
+        @media (min-width: 1400px) {
+            section {
+                padding: 80px 40px;
+            }
+
+            header {
+                padding: 100px 40px;
+            }
+        }
+
+        /* Ensure images and media scale properly */
+        img,
+        video,
+        iframe {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Prevent horizontal scroll */
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Touch-friendly sizing */
+        @media (pointer: coarse) {
+            nav ul li a {
+                padding: 12px 20px;
+                min-height: 44px;
+            }
+
+            .skill-tag {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Vandit Sharma</h1>
+            <p>B.Tech Final Year Student | Software Developer</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#courses">Courses</a></li>
+            </ul>
+        </nav>
+
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <div class="intro-content">
+                <div class="profile-pic">VS</div>
+                <div class="intro-text">
+                    <p>Hello! I'm Vandit Sharma, a passionate final year B.Tech student specializing in Computer Science
+                        and Engineering. I have a strong interest in web development, machine learning, and software
+                        engineering. I enjoy building innovative solutions and learning new technologies.</p>
+                    <p>With hands-on experience in various projects and internships, I strive to create impactful
+                        applications that solve real-world problems. I'm always eager to collaborate on exciting
+                        projects and explore new opportunities.</p>
+                    <div class="skills">
+                        <span class="skill-tag">PYTHON</span>
+                        <span class="skill-tag">JAVASCRIPT</span>
+                        <span class="skill-tag">REACT</span>
+                        <span class="skill-tag">NODE.JS</span>
+                        <span class="skill-tag">MACHINE LEARNING</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="academics">
+            <h2>Academics</h2>
+            <div class="card">
+                <h3>Bachelor of Technology in Computer Science</h3>
+                <p class="meta">XYZ Institute of Technology | 2021 - 2025</p>
+                <p><strong>CGPA:</strong> 8.5/10</p>
+                <p><strong>Relevant Coursework:</strong> Data Structures & Algorithms, Database Management Systems,
+                    Operating Systems, Machine Learning, Web Development, Computer Networks, Software Engineering</p>
+            </div>
+
+            <div class="card">
+                <h3>Senior Secondary (XII)</h3>
+                <p class="meta">ABC Senior Secondary School | 2020</p>
+                <p><strong>Percentage:</strong> 92%</p>
+                <p><strong>Stream:</strong> Science (PCM with Computer Science)</p>
+            </div>
+
+            <div class="card">
+                <h3>Secondary (X)</h3>
+                <p class="meta">ABC Senior Secondary School | 2018</p>
+                <p><strong>Percentage:</strong> 95%</p>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <div class="card">
+                <h3>Software Development Intern</h3>
+                <p class="meta">Tech Solutions Inc. | June 2024 - August 2024</p>
+                <p>Worked on developing and maintaining web applications using React.js and Node.js. Collaborated with
+                    cross-functional teams to deliver high-quality software solutions.</p>
+                <ul>
+                    <li>Developed responsive user interfaces using React.js and Material-UI</li>
+                    <li>Implemented RESTful APIs using Node.js and Express</li>
+                    <li>Optimized application performance, reducing load time by 30%</li>
+                    <li>Participated in code reviews and agile development processes</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Machine Learning Intern</h3>
+                <p class="meta">AI Innovations Lab | December 2023 - February 2024</p>
+                <p>Assisted in developing machine learning models for predictive analytics and data processing tasks.
+                </p>
+                <ul>
+                    <li>Built and trained classification models using scikit-learn and TensorFlow</li>
+                    <li>Performed data preprocessing and feature engineering on large datasets</li>
+                    <li>Achieved 85% accuracy in sentiment analysis model</li>
+                    <li>Documented model architectures and training procedures</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Web Development Volunteer</h3>
+                <p class="meta">College Technical Society | August 2022 - Present</p>
+                <p>Developing and maintaining the official website for the college technical society, organizing
+                    workshops and events.</p>
+                <ul>
+                    <li>Created event management portal using HTML, CSS, and JavaScript</li>
+                    <li>Managed content updates and user registrations</li>
+                    <li>Conducted web development workshops for 100+ students</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="card">
+                <h3>E-Commerce Web Application</h3>
+                <p class="meta">Technologies: React.js, Node.js, MongoDB, Express</p>
+                <p>Developed a full-stack e-commerce platform with user authentication, product catalog, shopping cart,
+                    and payment integration.</p>
+                <ul>
+                    <li>Implemented secure user authentication using JWT</li>
+                    <li>Integrated payment gateway for seamless transactions</li>
+                    <li>Built admin dashboard for inventory management</li>
+                    <li>Deployed on AWS with CI/CD pipeline</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Stock Price Prediction System</h3>
+                <p class="meta">Technologies: Python, TensorFlow, Pandas, Flask</p>
+                <p>Created a machine learning model to predict stock prices using historical data and LSTM neural
+                    networks.</p>
+                <ul>
+                    <li>Collected and preprocessed historical stock data</li>
+                    <li>Trained LSTM model with 78% prediction accuracy</li>
+                    <li>Built web interface using Flask for real-time predictions</li>
+                    <li>Visualized trends using Matplotlib and Plotly</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Real-Time Chat Application</h3>
+                <p class="meta">Technologies: Socket.io, Node.js, React, MongoDB</p>
+                <p>Built a real-time messaging application with features like group chats, file sharing, and online
+                    status indicators.</p>
+                <ul>
+                    <li>Implemented WebSocket communication using Socket.io</li>
+                    <li>Added features like typing indicators and read receipts</li>
+                    <li>Designed responsive UI for mobile and desktop</li>
+                    <li>Stored messages and user data in MongoDB</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Task Management System</h3>
+                <p class="meta">Technologies: HTML, CSS, JavaScript, Local Storage</p>
+                <p>Developed a simple yet effective task management application with drag-and-drop functionality and
+                    priority tagging.</p>
+                <ul>
+                    <li>Implemented drag-and-drop interface for task organization</li>
+                    <li>Added filters and search functionality</li>
+                    <li>Used local storage for data persistence</li>
+                    <li>Created clean and intuitive user interface</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="courses">
+            <h2>Courses & Certifications</h2>
+            <div class="card">
+                <h3>Full Stack Web Development</h3>
+                <p class="meta">Coursera | Issued: August 2024</p>
+                <p>Comprehensive course covering HTML, CSS, JavaScript, React, Node.js, and MongoDB. Built multiple
+                    full-stack projects as part of the curriculum.</p>
+            </div>
+
+            <div class="card">
+                <h3>Machine Learning Specialization</h3>
+                <p class="meta">Stanford Online | Issued: March 2024</p>
+                <p>In-depth study of machine learning algorithms, supervised and unsupervised learning, neural networks,
+                    and deep learning techniques.</p>
+            </div>
+
+            <div class="card">
+                <h3>Data Structures and Algorithms</h3>
+                <p class="meta">Udemy | Issued: January 2024</p>
+                <p>Advanced course on DSA covering trees, graphs, dynamic programming, and algorithm optimization
+                    techniques. Solved 200+ coding problems.</p>
+            </div>
+
+            <div class="card">
+                <h3>AWS Cloud Practitioner</h3>
+                <p class="meta">Amazon Web Services | Issued: November 2023</p>
+                <p>Foundational certification covering AWS cloud concepts, services, security, architecture, and pricing
+                    models.</p>
+            </div>
+
+            <div class="card">
+                <h3>Python for Data Science</h3>
+                <p class="meta">edX | Issued: September 2023</p>
+                <p>Course focusing on data analysis, visualization, and statistical computing using Python libraries
+                    like NumPy, Pandas, and Matplotlib.</p>
+            </div>
+        </section>
+
+        <hr class="footer-line">
+
+        <footer>
+            <p>Vandit Sharma</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add active class to navigation based on scroll position
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                const href = link.getAttribute('href').slice(1);
+                if (href === current) {
+                    link.style.background = '#f5f5f0';
+                    link.style.color = '#000000';
+                } else {
+                    link.style.background = 'transparent';
+                    link.style.color = '#f5f5f0';
+                }
+            });
+        });
+
+        // Add entrance animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+
+</html>
